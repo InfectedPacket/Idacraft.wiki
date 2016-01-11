@@ -1,4 +1,3 @@
-## Usage
 
 In some cases, you may want to find functions that are similar to each other or nearly similar. For example, [_Accessor_ and _Mutator_](http://classes.mst.edu/compsci1570/mutators.htm) functions often only differ by the memory address they are fetching. Therefore, comparing all functions to typical _mutator_ functions can provide better understanding of the code.
 
