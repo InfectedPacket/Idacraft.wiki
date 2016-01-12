@@ -5,7 +5,9 @@ One of the first action taken by any analyst on a known or unknown file is usual
 To extract the strings currently detected in IDA, the analyst can use on of these functions:
 
 -```get_string_at(ea)```; retrieves a null-terminated strings at the given position if any present;
+
 -```get_all_strings(_filter, _encoding)```; retrieves all _StringItem_ objects matching the filter and given encoding within the file;
+
 -```show_all_strings```; Prints all strings found with their addresses in the interpreter and returns an array of strings.
 
 ### Creating a _StringItem_
