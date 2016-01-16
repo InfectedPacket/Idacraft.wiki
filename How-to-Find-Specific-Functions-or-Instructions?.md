@@ -43,7 +43,7 @@ __Note:__ This function does not return the matched instructions, only __True__ 
 
 Of course, in most cases, the analyst is seeking to locate functions containing specific code, either to locate calls to unsafe functions or to find inputs and outputs. _Enoki_ builds on the functions described in the previous section and provides the following:
 
-- ```find_all_functions_contain(_criteria, _startea=MinEA(), _endea=MaxEA())```; search all functions between the provided boundaries for the ones containing _ALL_ of the matching regular expressions. See ```function_contains_all``` for additional details.
+-```find_all_functions_contain(_criteria, _startea=MinEA(), _endea=MaxEA())```; search all functions between the provided boundaries for the ones containing _ALL_ of the matching regular expressions. See ```function_contains_all``` for additional details.
 
 -```search_code_all_functions_from(_funcea, _search)```; searches all the disassembled code reachable from the function at the specified address for the given regular expression.
 
