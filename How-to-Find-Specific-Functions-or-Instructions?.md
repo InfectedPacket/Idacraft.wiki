@@ -68,3 +68,26 @@ Python>print(a)
 ```
 
 As shown above, the function will return a list of tuple, each containing the name of the function the matching instruction was found, along with the matching instruction. __Note:__ if the same instruction appears more then once, it will be included in the results as many times it appears in the function.
+
+### Finding Instructions
+
+Additional functions are included to analyze the disassembly. Two of them are ```get_closest_previous_instr( _ea, _instruction, _max=20)``` and ```get_closest_next_instr(_ea, _instruction)```. Both of these functions allow the analyst to search the closest matching instruction from a specific address. For example, a user may be interested in knowing the next closest __CALL__ or __JMP__ instructions.
+
+```
+Example:
+ 0x2C00 lacl  #FFh
+ 0x2C01 sacl  *+
+ 0x2C02 sbrk  #5
+ 0x2C03 lar   ar1, *- 
+ 0x2C04 call SUB_02CC4
+...
+Python>e.get_closest_previous_instr(0x2C01, "call")
+(11268, 'call SUB_02CC4')
+```
+
+As shown above, both functions will return a tuple containing the address of the matching instruction and the disassembled instruction. The analyst can also defined a range in number of instructions to limit the search using the ```_max``` argument, which is set to 20 per default. Using the example above, we can limit the search to 5 instructions following 0x2C01:
+
+```
+Python>e.get_closest_previous_instr(0x2C01, "call", _max=5)
+(11268, 'call SUB_02CC4')
+```
